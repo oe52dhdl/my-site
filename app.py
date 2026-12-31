@@ -49,6 +49,32 @@ st.sidebar.write("긍정적 · 호기심 · 도전 정신")
 
 st.sidebar.divider()
 
+from pathlib import Path
+st.divider()
+st.header("내가 만든 앱")
+col1, col2, col3 = st.columns(3)
+card1 = col1.container(border=True)
+card1.subheader("오늘 뭐 먹지?")
+card1.write("점심 메뉴를 대신 골라 줍니다.")
+card1.page_link("pages/menu.py", label="앱 열기")
+card2 = col2.container(border=True)
+card2.subheader("업다운 게임")
+card2.write("7번 안에 숫자를 맞혀 보세요!")
+card2.page_link("pages/updown.py", label="앱 열기")
+card3 = col3.container(border=True)
+card3.subheader("나의 과제 관리 노트")
+card3.write("과제를 등록하고 제출 일정을 관리합니다.")
+card3.page_link("pages/my_app.py", label="앱 열기")
+
+st.divider()
+st.header("내가 만든 영상")
+video_path = Path(__file__).parent / "my_video.mp4"
+if video_path.exists():
+    st.video(str(video_path))
+else:
+    st.info("my_video.mp4 파일을 준비해 주세요.")
+st.caption("AI(Google Flow)로 만든 영상입니다.")
+st.divider()
 # ==================================
 # 3. 본문 제목
 # ==================================
@@ -137,31 +163,6 @@ if st.button("🎉 민수 응원하기"):
     # 응원 메시지 출력
     st.success("응원해 주셔서 감사합니다! 오늘도 힘내겠습니다! 💜")
 
-from pathlib import Path
-st.divider()
-st.header("내가 만든 앱")
-col1, col2, col3 = st.columns(3)
-card1 = col1.container(border=True)
-card1.subheader("오늘 뭐 먹지?")
-card1.write("점심 메뉴를 대신 골라 줍니다.")
-card1.page_link("pages/menu.py", label="앱 열기")
-card2 = col2.container(border=True)
-card2.subheader("업다운 게임")
-card2.write("7번 안에 숫자를 맞혀 보세요!")
-card2.page_link("pages/updown.py", label="앱 열기")
-card3 = col3.container(border=True)
-card3.subheader("나의 과제 관리 노트")
-card3.write("과제를 등록하고 제출 일정을 관리합니다.")
-card3.page_link("pages/my_app.py", label="앱 열기")
-
-st.divider()
-st.header("내가 만든 영상")
-video_path = Path(__file__).parent / "my_video.mp4"
-if video_path.exists():
-    st.video(str(video_path))
-else:
-    st.info("my_video.mp4 파일을 준비해 주세요.")
-st.caption("AI(Google Flow)로 만든 영상입니다.")
 # ==================================
 # 8. 페이지 마지막
 # ==================================
